@@ -1379,6 +1379,72 @@ body.lp-on{background:#050403}
 .lp-foot{padding:34px 0 max(40px,env(safe-area-inset-bottom));text-align:center;border-top:1px solid rgba(212,175,55,.18)}
 .lp-foot p{margin:0;font-size:12.5px;color:#9d9077;line-height:1.8}
 .lp-foot .lp-jp{color:#d4af37;font-weight:700;letter-spacing:.2em}
+/* ---------- header nempel saat scroll (hanya di landing) ---------- */
+.lp-topbar{display:none;position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.28);transform:translateY(-110%);transition:transform .45s ease}
+body.lp-on .lp-topbar{display:block}
+body.lp-on .lp-topbar.show{transform:none}
+.lp-topbar-in{max-width:1060px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lp-top-logo{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.16em;font-size:16px;color:#fdf6e0;white-space:nowrap}
+.lp-top-logo b{color:#f5c542;font-weight:900}
+.lp-top-btn{flex:none;min-height:44px;padding:10px 24px;border-radius:99px;border:1px solid rgba(255,233,168,.7);background:linear-gradient(90deg,#f5c542,#b8860b);color:#241a02;font-family:"Manrope",sans-serif;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(245,197,66,.3)}
+.lp-top-btn:active{transform:scale(.97)}
+/* ---------- tiruan kartu flashcard FSRS ---------- */
+.lp-fmock{margin-top:30px;background:linear-gradient(170deg,#171006,#0b0803);border:1.5px solid rgba(212,175,55,.5);border-radius:24px;padding:24px 20px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.lp-fmock-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;letter-spacing:.18em;color:#9d9077}
+.lp-fmock-top .r{color:#d4af37}
+.lp-furi{text-align:center;font-family:"Zen Kaku Gothic New",sans-serif;color:#d4af37;font-weight:700;letter-spacing:.5em;margin-top:22px;font-size:15px}
+.lp-fword{text-align:center;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(52px,14vw,76px);color:#fffaf0;line-height:1.15;text-shadow:0 0 30px rgba(245,197,66,.25)}
+.lp-fmean{text-align:center;font-size:19px;font-weight:800;color:#f5c542;margin-top:6px}
+.lp-fex{margin:18px auto 0;max-width:520px;text-align:center;font-size:14.5px;line-height:1.7;color:#cfc2a2;border-top:1px dashed rgba(212,175,55,.3);padding-top:16px}
+.lp-fex .jp{font-family:"Zen Kaku Gothic New",sans-serif;color:#fdf6e0;font-weight:700}
+.lp-fgrades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.lp-fgrade{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 4px 9px;cursor:pointer;color:#fdf6e0;font-family:"Manrope",sans-serif;text-align:center;min-height:58px}
+.lp-fgrade b{display:block;font-size:14.5px;font-weight:800}
+.lp-fgrade span{display:block;font-size:11.5px;font-weight:700;margin-top:2px;opacity:.85}
+.lp-fgrade.g1 b{color:#ff6b81}.lp-fgrade.g2 b{color:#ffb84d}.lp-fgrade.g3 b{color:#f5c542}.lp-fgrade.g4 b{color:#3ddc97}
+.lp-fgrade.sel{border-color:#f5c542;background:rgba(212,175,55,.14);box-shadow:0 0 0 1px #f5c542 inset}
+.lp-fstatus{margin:16px 0 0;text-align:center;font-size:13.5px;line-height:1.6;color:#9d9077;min-height:21px}
+.lp-fstatus b{color:#ffe9a8}
+/* ---------- grid hari DAY 1–DAY 40 ---------- */
+.lp-days{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:28px}
+@media(min-width:760px){.lp-days{grid-template-columns:repeat(10,1fr)}}
+.lp-day{aspect-ratio:1;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(8.5px,2.2vw,11px);font-weight:700;border:1px solid rgba(212,175,55,.16);background:rgba(255,255,255,.03);color:#6f6248}
+.lp-day.done{background:linear-gradient(150deg,#f5c542,#c9962a);color:#241a02;border-color:rgba(255,233,168,.6)}
+.lp-day.today{background:linear-gradient(150deg,#ffe9a8,#f5c542);color:#241a02;border-color:#ffe9a8;animation:lpDayPulse 1.8s ease-in-out infinite}
+@keyframes lpDayPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.55)}50%{box-shadow:0 0 0 6px rgba(245,197,66,0)}}
+.lp-days-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:#9d9077;font-weight:700}
+.lp-days-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+/* ---------- progress bar bertingkat N5–N1 ---------- */
+.lp-lvls{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.lp-lvl{flex:1 1 100px;border-radius:16px;padding:16px 10px;text-align:center;border:1.5px solid rgba(212,175,55,.25);background:rgba(255,255,255,.03)}
+.lp-lvl .n{font-family:"Shippori Mincho",serif;font-weight:800;font-size:26px;display:block;line-height:1.1}
+.lp-lvl .s{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.13em;margin-top:6px}
+.lp-lvl.done{background:linear-gradient(160deg,rgba(245,197,66,.88),rgba(184,134,11,.88));color:#241a02;border-color:rgba(255,233,168,.7)}
+.lp-lvl.done .s{color:#4a3503}
+.lp-lvl.now{border-color:#f5c542;color:#ffe9a8;animation:lpLvlPulse 2s ease-in-out infinite}
+@keyframes lpLvlPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.3)}50%{box-shadow:0 0 22px 2px rgba(245,197,66,.35)}}
+.lp-lvl.lock{color:#6f6248}
+.lp-lvl.lock .n{color:#8a7c58}
+.lp-lvl .lk{width:12px;height:12px;flex:none}
+/* ---------- selingan bagian terang (kertas hangat MORI) ---------- */
+.lp-light{background:linear-gradient(180deg,#f8eed3,#f0e0b6);color:#2c2108}
+.lp-light .lp-kick{color:#96741c}
+.lp-light .lp-h2{color:#2c2108}
+.lp-light .lp-h2 em{color:#b8860b}
+.lp-light .lp-lead{color:#57481f}
+.lp-light .lp-lead b{color:#2c2108}
+.lp-light .lp-note{color:#a87f14}
+/* ---------- carousel Meet the Creators ---------- */
+.lp-crew{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lp-crew::-webkit-scrollbar{display:none}
+.lp-crewcard{flex:0 0 min(76vw,290px);scroll-snap-align:start;background:#fffdf4;border:1.5px solid rgba(150,116,28,.45);border-radius:22px;padding:24px 20px;box-shadow:0 12px 28px rgba(90,66,10,.14)}
+.lp-crewcard .med{width:64px;height:64px;border-radius:50%;background:#14100a;display:flex;align-items:center;justify-content:center;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:28px;margin-bottom:14px}
+.lp-crewcard h3{font-family:"Shippori Mincho",serif;font-size:22px;margin:0 0 3px;color:#2c2108}
+.lp-crewcard .role{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.lp-crewcard p{font-size:14px;line-height:1.65;color:#57481f;margin:0}
+.lp-crewnav{display:flex;gap:10px;margin-top:2px}
+.lp-crewnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(150,116,28,.55);background:#fffdf4;color:#8a6d1f;font-size:19px;cursor:pointer;line-height:1}
+.lp-crewnav button:active{transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){
   #landingScreen *,#lpSplash *{animation:none!important;transition:none!important}
   .lp-rv{opacity:1;transform:none}
@@ -1402,6 +1468,14 @@ body.lp-on{background:#050403}
 
 <!-- ================= LANDING PAGE (pra-login) ================= -->
 <div id="landingScreen" class="hidden">
+
+  <!-- HEADER NEMPEL SAAT SCROLL -->
+  <header class="lp-topbar" id="lpTopbar">
+    <div class="lp-topbar-in">
+      <span class="lp-top-logo"><span class="lp-jp">日本語</span> <b>MORI</b> — 森</span>
+      <button type="button" class="lp-top-btn" onclick="lpGoLogin()">Masuk</button>
+    </div>
+  </header>
 
   <!-- HERO -->
   <section class="lp-hero">
@@ -1499,8 +1573,55 @@ body.lp-on{background:#050403}
     </div>
   </section>
 
-  <!-- SHOWCASE FITUR -->
+  <!-- TIRUAN KARTU FLASHCARD FSRS -->
   <section class="lp-sec" style="padding-top:20px">
+    <div class="lp-wrap">
+      <p class="lp-kick lp-rv">Intip Sebentar — Begini Rasanya</p>
+      <h2 class="lp-h2 lp-rv d1">Satu kartu, <em>empat penilaian</em>,<br/>dan jadwal yang diingat oleh sistem.</h2>
+      <p class="lp-lead lp-rv d2">Ini contoh tampilan kartu di MORI. Kamu melihat katanya, mencoba mengingatnya dari kepala sendiri, membuka artinya — lalu menilai jujur seberapa kuat ingatanmu. Dari penilaian itulah FSRS menentukan kapan kartu ini harus menemuimu lagi.</p>
+      <div class="lp-fmock lp-rv d2" aria-label="Contoh tampilan kartu flashcard MORI">
+        <div class="lp-fmock-top"><span>KARTU CONTOH · FSRS</span><span class="r">KARTU 128 / 1.000</span></div>
+        <div class="lp-furi">わすれる</div>
+        <div class="lp-fword">忘れる</div>
+        <div class="lp-fmean">lupa · melupakan</div>
+        <p class="lp-fex"><span class="jp">傘を忘れた。</span><br/>Kasa wo wasureta. — “Aku ketinggalan payung.”</p>
+        <div class="lp-fgrades">
+          <button type="button" class="lp-fgrade g1" onclick="lpMockGrade(this,'Again','1 menit lagi')"><b>Again</b><span>1 mnt</span></button>
+          <button type="button" class="lp-fgrade g2" onclick="lpMockGrade(this,'Hard','10 menit lagi')"><b>Hard</b><span>10 mnt</span></button>
+          <button type="button" class="lp-fgrade g3" onclick="lpMockGrade(this,'Good','1 hari lagi')"><b>Good</b><span>1 hari</span></button>
+          <button type="button" class="lp-fgrade g4" onclick="lpMockGrade(this,'Easy','4 hari lagi')"><b>Easy</b><span>4 hari</span></button>
+        </div>
+        <p class="lp-fstatus" id="lpMockStatus">Ketuk salah satu tombol di atas — lihat kapan kartu ini dijadwalkan muncul lagi.</p>
+      </div>
+      <p class="lp-note lp-rv" style="margin-top:24px">di aplikasi aslinya, tombol-tombol ini beneran mengatur jadwal review-mu — bukan pajangan.</p>
+    </div>
+  </section>
+
+  <!-- GRID 40 HARI + PETA LEVEL -->
+  <section class="lp-sec" style="padding-top:20px">
+    <div class="lp-wrap">
+      <p class="lp-kick lp-rv">Konsistensi yang Terlihat</p>
+      <h2 class="lp-h2 lp-rv d1">Empat puluh hari.<br/><em>Satu kotak emas</em> untuk setiap hari kamu datang.</h2>
+      <p class="lp-lead lp-rv d2">Tidak ada yang berubah dalam semalam — tapi lihat apa yang terjadi kalau kamu datang sedikit saja, setiap hari. Kotak yang sudah terisi tidak bisa diambil siapa pun. Kotak yang berdenyut adalah hari ini. Sisanya masih gelap, menunggumu menyalakannya.</p>
+      <div class="lp-days lp-rv d2" id="lpDays" role="img" aria-label="Grid 40 hari: hari 1 sampai 27 terisi emas, hari 28 adalah hari ini, hari 29 sampai 40 masih gelap"></div>
+      <div class="lp-days-legend lp-rv d2">
+        <span><i style="background:linear-gradient(150deg,#f5c542,#c9962a)"></i>Sudah belajar</span>
+        <span><i style="background:#ffe9a8"></i>Hari ini — giliranmu</span>
+        <span><i style="background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.25)"></i>Belum — masih menunggumu</span>
+      </div>
+      <div class="lp-lvls lp-rv d2" role="img" aria-label="Peta level belajar: N5 dan N4 selesai, N3 sedang dijalani, N2 dan N1 masih terkunci">
+        <div class="lp-lvl done"><span class="n">N5</span><span class="s">SELESAI</span></div>
+        <div class="lp-lvl done"><span class="n">N4</span><span class="s">SELESAI</span></div>
+        <div class="lp-lvl now"><span class="n">N3</span><span class="s">SEDANG DIJALANI</span></div>
+        <div class="lp-lvl lock"><span class="n">N2</span><span class="s"><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>TERKUNCI</span></div>
+        <div class="lp-lvl lock"><span class="n">N1</span><span class="s"><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>TERKUNCI</span></div>
+      </div>
+      <p class="lp-lead lp-rv d3" style="margin-top:18px;font-size:14.5px">Level terbuka satu per satu — bukan karena dibeli, tapi karena <b>diselesaikan</b>. Yang masih terkunci bukan tembok; itu janji tentang sejauh apa jalan ini bisa membawamu.</p>
+    </div>
+  </section>
+
+  <!-- SHOWCASE FITUR -->
+  <section class="lp-sec lp-light" style="padding-top:64px">
     <div class="lp-wrap">
       <p class="lp-kick lp-rv">Bab Empat — Isi Hutan Ini</p>
       <h2 class="lp-h2 lp-rv d1">Bukan satu alat.<br/>Satu <em>ekosistem</em> untuk menemanimu sampai bisa.</h2>
@@ -1576,6 +1697,45 @@ body.lp-on{background:#050403}
         <div class="lp-q lp-rv"><button type="button" onclick="lpFaq(this)" aria-expanded="false">FSRS itu apa? Kedengarannya rumit.<span class="pm">+</span></button><div class="lp-a"><p>FSRS (Free Spaced Repetition Scheduler) adalah algoritma penjadwalan pengulangan berdasarkan riset ingatan modern. Bunyinya rumit, pakainya gampang: kamu cukup menilai setiap kartu — Lupa, Sulit, Bisa, atau Gampang — dan FSRS yang menghitung kapan kartu itu harus muncul lagi supaya tidak sempat hilang dari ingatanmu.</p></div></div>
         <div class="lp-q lp-rv"><button type="button" onclick="lpFaq(this)" aria-expanded="false">Sensei AI itu beneran AI?<span class="pm">+</span></button><div class="lp-a"><p>Beneran. Kamu bisa bertanya bebas soal kosakata dan tata bahasa, meminta kalimat dikoreksi, dibuatkan contoh kalimat, diberi kuis dadakan, atau latihan percakapan dengan gaya sopan maupun santai. Jawabannya menyesuaikan level belajarmu yang sedang aktif. Seperti semua AI, ia bisa keliru — untuk hal yang sangat penting, selalu cek ulang.</p></div></div>
         <div class="lp-q lp-rv"><button type="button" onclick="lpFaq(this)" aria-expanded="false">Bisakah dipakai di HP saja?<span class="pm">+</span></button><div class="lp-a"><p>Bisa — MORI memang dirancang mobile-first. Semua fitur, termasuk menyetujui akun dari Creator Panel, bisa dilakukan dari HP. Tidak perlu laptop, tidak perlu instal aplikasi tambahan; cukup buka halaman ini dari browser.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE CREATORS -->
+  <section class="lp-sec lp-light" style="padding-top:64px">
+    <div class="lp-wrap">
+      <p class="lp-kick lp-rv">Di Balik Hutan Ini</p>
+      <h2 class="lp-h2 lp-rv d1">Meet the <em>Creators</em></h2>
+      <p class="lp-lead lp-rv d2">MORI tidak dibuat oleh perusahaan besar. Ia dibuat oleh empat nama ini — digeser saja kartunya, kenalan satu per satu.</p>
+      <div class="lp-crew lp-rv d2" id="lpCrew">
+        <article class="lp-crewcard">
+          <div class="med" style="color:#f5c542">筆</div>
+          <h3>Adit</h3>
+          <p class="role" style="color:#b8860b">Kreator</p>
+          <p>Salah satu pencetus MORI. Ikut menyusun dek kata dan arah kurikulum — kata mana yang layak dipelajari duluan, dan kenapa urutannya penting.</p>
+        </article>
+        <article class="lp-crewcard">
+          <div class="med" style="color:#ff8a76">森</div>
+          <h3>Eru</h3>
+          <p class="role" style="color:#c2502e">Kreator &amp; Pengarah</p>
+          <p>Pemilik proyek MORI. Menentukan visi, tema, dan standar kualitasnya — sekaligus pengguna pertamanya, yang menguji semuanya dari HP sendiri setiap hari.</p>
+        </article>
+        <article class="lp-crewcard">
+          <div class="med" style="color:#54c8ff">鳥</div>
+          <h3>Edith</h3>
+          <p class="role" style="color:#2e7fb8">Kreator</p>
+          <p>Merancang pengalaman belajar dan tampilan MORI, menulis kata-kata di halaman ini, dan menemani perjalanan hutan ini sejak langkah pertamanya.</p>
+        </article>
+        <article class="lp-crewcard">
+          <div class="med" style="color:#3ddc97">星</div>
+          <h3>Elba</h3>
+          <p class="role" style="color:#1f9d63">Kreator</p>
+          <p>Ikut membangun dan menguji MORI sampai layak dipakai setiap hari — memastikan yang dijanjikan halaman ini benar-benar ada di dalam aplikasinya.</p>
+        </article>
+      </div>
+      <div class="lp-crewnav lp-rv d3">
+        <button type="button" onclick="lpCrewMove(-1)" aria-label="Geser kartu kreator ke kiri">←</button>
+        <button type="button" onclick="lpCrewMove(1)" aria-label="Geser kartu kreator ke kanan">→</button>
       </div>
     </div>
   </section>
@@ -6795,13 +6955,66 @@ function lpObserve(){
     });
   },{passive:true});
 })();
-/* ---------- FAQ akordeon ---------- */
+/* ---------- FAQ akordeon (hanya satu jawaban terbuka dalam satu waktu) ---------- */
 function lpFaq(btn){
   var q=btn.closest('.lp-q'); if(!q) return;
   var a=q.querySelector('.lp-a'); if(!a) return;
-  var open=q.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open?'true':'false');
-  a.style.maxHeight= open? a.scrollHeight+'px':'0px';
+  var willOpen=!q.classList.contains('open');
+  var lp=lpEl();
+  if(lp){
+    var qs=lp.querySelectorAll('.lp-q.open');
+    for(var i=0;i<qs.length;i++){
+      if(qs[i]===q) continue;
+      qs[i].classList.remove('open');
+      var oa=qs[i].querySelector('.lp-a'); if(oa) oa.style.maxHeight='0px';
+      var ob=qs[i].querySelector('button'); if(ob) ob.setAttribute('aria-expanded','false');
+    }
+  }
+  q.classList.toggle('open', willOpen);
+  btn.setAttribute('aria-expanded', willOpen?'true':'false');
+  a.style.maxHeight= willOpen? a.scrollHeight+'px':'0px';
+}
+/* ---------- tiruan kartu FSRS: tanggapan tombol penilaian ---------- */
+function lpMockGrade(btn,name,when){
+  var box=btn.closest('.lp-fmock'); if(!box) return;
+  var bs=box.querySelectorAll('.lp-fgrade');
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove('sel');
+  btn.classList.add('sel');
+  var st=document.getElementById('lpMockStatus');
+  if(st) st.innerHTML='Kamu memilih <b>'+name+'</b> — kartu 「忘れる」 dijadwalkan muncul lagi <b>'+when+'</b>. Begitulah FSRS menjaga ingatanmu tetap hidup.';
+}
+/* ---------- grid hari DAY 1–DAY 40 ---------- */
+function lpBuildDays(){
+  var g=document.getElementById('lpDays'); if(!g || g.dataset.built) return;
+  g.dataset.built='1';
+  var today=28;
+  for(var d=1;d<=40;d++){
+    var c=document.createElement('div');
+    c.className='lp-day'+(d<today?' done':(d===today?' today':''));
+    if(d<today) c.style.opacity=(0.78+((d*37)%23)/100).toFixed(2);
+    c.textContent='DAY '+d;
+    g.appendChild(c);
+  }
+}
+lpBuildDays();
+/* ---------- header nempel: muncul setelah melewati awal hero ---------- */
+(function(){
+  var bar=document.getElementById('lpTopbar'); if(!bar) return;
+  var tick=false;
+  window.addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){
+      tick=false;
+      var lp=lpEl();
+      if(!lp || lp.classList.contains('hidden')){ bar.classList.remove('show'); return; }
+      bar.classList.toggle('show',(window.scrollY||0)>window.innerHeight*.5);
+    });
+  },{passive:true});
+})();
+/* ---------- carousel kreator ---------- */
+function lpCrewMove(dir){
+  var c=document.getElementById('lpCrew'); if(!c) return;
+  c.scrollBy({left:dir*300,behavior:'smooth'});
 }
 </script>
 </body>
