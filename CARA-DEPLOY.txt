@@ -1,0 +1,10 @@
+CARA DEPLOY 日本語 MORI ke Firebase Hosting
+===========================================
+1. Di Firebase Console (console.firebase.google.com) buka project "nihongo-mori" > Build > Hosting > Get started.
+2. Install Firebase CLI di komputer, lalu jalankan: firebase login
+3. Buat folder baru, letakkan semua isi ZIP ini di dalamnya.
+4. Jalankan di folder itu: firebase init hosting (pilih project nihongo-mori, public directory: . )
+   Lalu: firebase deploy
+5. Buka https://nihongo-mori.web.app dan login dengan Google.
+   Catatan: tambahkan domain nihongo-mori.web.app di Authentication > Settings > Authorized domains (biasanya sudah otomatis).
+   Tempel juga Firestore Security Rules dari dalam aplikasi (Pengaturan > Firestore Security Rules) dengan UID Creator yang benar.
