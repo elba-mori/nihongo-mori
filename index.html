@@ -1599,6 +1599,24 @@ button.card:active{transform:scale(.98)}
 @keyframes kanjiRise{0%{opacity:0;transform:translate3d(0,0,0) rotate(-3deg)}10%{opacity:var(--ko,.12)}86%{opacity:var(--ko,.12)}100%{opacity:0;transform:translate3d(var(--kx,2vw),-118vh,0) rotate(4deg)}}
 body.lowenergy #kanjiLayer,body.noanim #kanjiLayer{display:none}
 @media(prefers-reduced-motion:reduce){#kanjiLayer{display:none}}
+
+/* ================= V39: AWAN KUMO BERANDA — KECIL, SAMAR, TERPOTONG DI DALAM KARTU =================
+   Perbaikan atas semua versi sebelumnya (V15–V23): di layar HP 390px awan kumo ungu pada kartu
+   statistik Beranda tampil BESAR & GELAP dan menutupi tulisan — judul "Streak Hari", label
+   "Hari berturut-turut", "XP Hari Ini", "Poin hari ini", "Tingkat JLPT", "dari 375 Kanji"
+   semuanya ketutup gumpalan awan. V39 menuntaskannya untuk SEMUA kartu Beranda di SEMUA tema
+   (.hstat, .hlesson, .home9 .card, .home9 .badge) dengan aturan !important penutup:
+   (1) overflow:hidden — awan DIPOTONG PERSIS di batas kartu, tidak boleh keluar kartu;
+   (2) awan diperkecil (80×50px) dan didorong keluar sudut sehingga yang terlihat di dalam
+       kartu hanya potongan kecil ±38×18px di sudut kanan atas (::before) & kanan bawah (::after);
+   (3) opacity .32 — awan hanya hiasan samar di latar, dan pseudo-element tetap z-index:0 di
+       BELAKANG semua konten kartu (konten z-index:2 dari aturan sebelumnya tetap berlaku),
+       jadi judul, angka, dan deskripsi selalu terbaca penuh di ukuran layar berapa pun.
+   Tema, border neon, karakter, dan fitur lain TIDAK berubah; layar login tidak disentuh. */
+.hstat,.hlesson,.home9 .card,.home9 .badge{overflow:hidden!important}
+.hstat::before,.hstat::after,.hlesson::before,.hlesson::after,.home9 .card::before,.home9 .card::after,.home9 .badge::before,.home9 .badge::after{width:80px!important;height:50px!important;opacity:.32!important;z-index:0!important}
+.hstat::before,.hlesson::before,.home9 .card::before,.home9 .badge::before{top:-32px!important;right:-42px!important;left:auto!important;bottom:auto!important}
+.hstat::after,.hlesson::after,.home9 .card::after,.home9 .badge::after{bottom:-34px!important;right:-42px!important;left:auto!important;top:auto!important}
 </style>
 <!-- Firebase JS SDK (compat/classic builds) — dipakai hanya bila konfigurasi runtime tersimpan di perangkat -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
